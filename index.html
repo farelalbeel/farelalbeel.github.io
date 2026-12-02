@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arel — Film & Video Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0a0c;
+      --bg-card: #131318;
+      --bg-card-hover: #1a1a22;
+      --text-primary: #f4f4f6;
+      --text-secondary: #9ca3af;
+      --accent: #e50914; /* Merah sinematik */
+      --accent-soft: rgba(229, 9, 20, 0.15);
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header / Hero */
+    header {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #ff4d57;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(229, 9, 20, 0.3);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .bio {
+      max-width: 640px;
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #c40812;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .section-count {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Film Cards */
+    .film-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .film-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.25s ease;
+    }
+
+    .film-card:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .film-info {
+      padding: 1.75rem;
+    }
+
+    .film-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    .role-tag {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .meta-dot {
+      color: var(--text-secondary);
+    }
+
+    .film-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .film-desc {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 1.25rem;
+      max-width: 780px;
+    }
+
+    .film-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .tools-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tool-chip {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.6rem;
+      border-radius: 5px;
+    }
+
+    .drive-direct {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .drive-direct:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      header { padding-top: 3rem; }
+      .film-info { padding: 1.25rem; }
+      .film-title { font-size: 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= BAGIAN PROFIL (EDIT SESUAI DATA U) ================= -->
+  <header>
+    <span class="badge">Film & Video Portfolio</span>
+    <h1>Arel</h1>
+    <p class="bio">
+      Siswa SMK yang berfokus pada produksi film pendek, penyuntingan video (*video editing*), dan sinematografi. Berikut adalah pilihan karya film yang pernah dikerjakan.
+    </p>
+    <div class="contact-bar">
+      <!-- Ganti nomor WA (format 628xxx) dan email U -->
+      <a href="https://wa.me/6285727148827" target="_blank" class="btn btn-primary">Hubungi via WhatsApp</a>
+      <a href="mailto:farelalbel93@gmail.com" class="btn btn-outline">Kirim Email</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-header">
+      <h2 class="section-title">Selected Works</h2>
+      <span class="section-count" id="work-count">3 Karya</span>
+    </div>
+
+    <!-- Daftar film akan otomatis muncul dari script di bawah -->
+    <div class="film-list" id="film-container"></div>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> Arel — Portfolio Karya Film.
+  </footer>
+
+  <!-- ================= DATA 3 FILM (TEMPEL LINK GDRIVE DI SINI) ================= -->
+  <script>
+    const films = [
+      {
+        title: "Petikan Dawai",
+        year: "2024",
+        duration: "12:45",
+        role: "Editor & Kameramen",
+        tools: ["Premiere Pro"],
+        // Tempel link Google Drive biasa di sini (otomatis diubah jadi embed player!)
+        driveLink: "https://drive.google.com/file/d/1-gLvNhSOk_N6PHJHXvRgaWaf1swVVgV3/view?usp=drivesdk"
+      },
+      {
+        title: "Porto wedding rahma & yoga",
+        year: "2024",
+        duration: "01:32",
+        role: "Editor",
+        tools: ["Premiere Pro"],
+        driveLink: "https://drive.google.com/file/d/1OoYhE-hma7ejkF2YPhPPmayvW4wf50g7/view?usp=drivesdk"
+      },
+      {
+        title: "Korupsi Berawal Dari Nominal Kecil",
+        year: "2023",
+        duration: "02:30",
+        role: "Kameraman & Editor",
+        tools: ["Premiere Pro", "After Effects"],
+        driveLink: "https://drive.google.com/file/d/1QhhLceW359QwAW40heNZCnZWcrGcIceZ/view?usp=drivesdk"
+      }
+    ];
+
+    // Fungsi otomatis mengubah link Google Drive biasa (/view) menjadi mode embed (/preview)
+    function toDriveEmbed(url) {
+      const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (match && match[1]) {
+        return `https://drive.google.com/file/d/${match[1]}/preview`;
+      }
+      return url;
+    }
+
+    const container = document.getElementById("film-container");
+    document.getElementById("work-count").textContent = `${films.length} Karya`;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    films.forEach((film) => {
+      const embedUrl = toDriveEmbed(film.driveLink);
+      const toolsHtml = film.tools.map(t => `<span class="tool-chip">${t}</span>`).join("");
+
+      const card = document.createElement("article");
+      card.className = "film-card";
+      card.innerHTML = `
+        <div class="video-wrapper">
+          <iframe src="${embedUrl}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="film-info">
+          <div class="film-meta">
+            <span class="role-tag">${film.role}</span>
+            <span class="meta-dot">•</span>
+            <span style="color: var(--text-secondary)">${film.year}</span>
+            <span class="meta-dot">•</span>
+            <span style="color: var(--text-secondary)">Durasi ${film.duration}</span>
+          </div>
+          <h3 class="film-title">${film.title}</h3>
+          <p class="film-desc">${film.description}</p>
+          <div class="film-footer">
+            <div class="tools-list">${toolsHtml}</div>
+            <a href="${film.driveLink}" target="_blank" rel="noopener" class="drive-direct">Buka di Google Drive ↗</a>
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  </script>
+</body>
+</html>
