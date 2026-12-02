@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Arel — Film & Video Portfolio</title>
+<title>Farel Albeel — Film & Video Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@ body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans
 .nav-links a:hover{color:#fff}
 
 .container{max-width:960px;margin:0 auto;padding:2.25rem 1.25rem 5rem}
-.hero-panel{border-radius:32px;padding:3rem 2.5rem;margin-bottom:2.5rem}
+.hero-panel{border-radius:32px;padding:3rem 2.5rem;margin-bottom:1.75rem}
 .status-pill{display:inline-flex;align-items:center;gap:.5rem;padding:.38rem .95rem;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);font-size:.8rem;font-weight:600;color:#e2e8f0;margin-bottom:1.25rem;box-shadow:inset 0 1px 1px rgba(255,255,255,.35)}
 .status-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399}
 h1{font-family:'Syne',sans-serif;font-size:clamp(2.1rem,5vw,3.2rem);font-weight:700;line-height:1.12;letter-spacing:-.03em;margin-bottom:1rem;text-shadow:0 4px 20px rgba(0,0,0,.45)}
@@ -54,10 +54,6 @@ h1{font-family:'Syne',sans-serif;font-size:clamp(2.1rem,5vw,3.2rem);font-weight:
 
 .works-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.75rem}
 .section-heading{font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:700}
-.filter-pills{display:flex;flex-wrap:wrap;gap:.4rem;padding:.35rem;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 1px rgba(255,255,255,.25)}
-.filter-btn{background:transparent;border:none;color:var(--muted);font-family:inherit;font-size:.82rem;font-weight:600;padding:.42rem .95rem;border-radius:999px;cursor:pointer;transition:background .3s ease,color .3s ease}
-.filter-btn:hover{color:#fff}
-.filter-btn.active{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08));color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.3),inset 0 1.5px 1px rgba(255,255,255,.45)}
 
 .film-stack{display:flex;flex-direction:column;gap:2.15rem}
 .film-card{border-radius:30px;padding:1.2rem;content-visibility:auto;contain-intrinsic-size:auto 520px}
@@ -76,8 +72,8 @@ h1{font-family:'Syne',sans-serif;font-size:clamp(2.1rem,5vw,3.2rem);font-weight:
 .meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin-bottom:.65rem;font-size:.82rem}
 .glass-badge{padding:.26rem .8rem;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.32);color:#f1f5f9;font-weight:600;box-shadow:inset 0 1px 1px rgba(255,255,255,.35)}
 .meta-text{color:var(--muted)}
-.film-title{font-family:'Syne',sans-serif;font-size:1.45rem;font-weight:700;margin-bottom:.5rem;letter-spacing:-.01em}
-.film-synopsis{color:var(--muted);font-size:.95rem;margin-bottom:1.25rem;max-width:760px}
+.film-title{font-family:'Syne',sans-serif;font-size:1.45rem;font-weight:700;margin-bottom:.9rem;letter-spacing:-.01em}
+.film-synopsis{color:var(--muted);font-size:.95rem;margin:-.4rem 0 1.25rem;max-width:760px}
 .card-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.85rem;padding-top:.95rem;border-top:1px solid rgba(255,255,255,.12)}
 .chip-group{display:flex;flex-wrap:wrap;gap:.45rem}
 .glass-chip{font-size:.78rem;color:#e2e8f0;padding:.25rem .72rem;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
@@ -85,9 +81,18 @@ h1{font-family:'Syne',sans-serif;font-size:clamp(2.1rem,5vw,3.2rem);font-weight:
 .drive-link:hover{background:rgba(255,255,255,.18);transform:scale(1.03)}
 footer{text-align:center;padding:2rem 1rem 3rem;color:var(--muted);font-size:.84rem}
 
+/* Keahlian */
+.gear-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:2.75rem}
+.gear-card{border-radius:26px;padding:1.5rem}
+.gear-title{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:.02em;color:#fff;margin-bottom:.95rem}
+.gear-pills{display:flex;flex-wrap:wrap;gap:.45rem}
+.gear-pill{font-size:.78rem;font-weight:500;color:#e2e8f0;padding:.3rem .75rem;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
+@media (max-width:720px){.gear-grid{grid-template-columns:1fr}}
+
 /* ===== Optimasi mobile ===== */
 @media (max-width:640px){
   .hero-panel{padding:2rem 1.4rem;border-radius:24px}
+  .gear-card{padding:1.25rem;border-radius:22px}
   .film-card{padding:.9rem;border-radius:22px}
   .video-frame{border-radius:15px}
   .blob{filter:blur(40px);animation:none}
@@ -117,6 +122,7 @@ footer{text-align:center;padding:2rem 1rem 3rem;color:var(--muted);font-size:.84
   <nav class="navbar">
     <a href="#" class="nav-brand">Farel Albeel</a>
     <div class="nav-links">
+      <a href="#gear">Keahlian</a>
       <a href="#works">Karya</a>
       <a href="#contact">Kontak</a>
     </div>
@@ -127,23 +133,49 @@ footer{text-align:center;padding:2rem 1rem 3rem;color:var(--muted);font-size:.84
   <section class="hero-panel liquid-glass">
     <div class="status-pill"><span class="status-dot"></span><span>Open to work</span></div>
     <h1>Arel — Film & Video Portfolio</h1>
-    <p class="hero-desc">Video Editor dan Kameramen yang berfokus pada produksi film pendek, dokumentasi acara, serta penceritaan visual. Berpengalaman mengelola alur produksi mulai dari pengambilan gambar hingga penyuntingan akhir menggunakan Premiere Pro dan After Effects.</p>
+    <p class="hero-desc">Video Editor, Kameramen, dan Pilot Drone yang berfokus pada produksi film pendek, dokumentasi acara, serta penceritaan visual. Berpengalaman mengelola alur produksi mulai dari pengambilan gambar hingga penyuntingan akhir, color grading, serta live production.</p>
     <div class="cta-group" id="contact">
       <a href="https://wa.me/6285727148827" target="_blank" rel="noopener" class="liquid-btn liquid-btn-primary">Hubungi via WhatsApp</a>
-      <!-- Ganti USERNAME_IG_KAMU dengan username Instagram -->
       <a href="https://instagram.com/dinobertt" target="_blank" rel="noopener" class="liquid-btn liquid-btn-glass">Instagram</a>
       <a href="mailto:farelalbel93@gmail.com" class="liquid-btn liquid-btn-glass">Kirim Email</a>
     </div>
   </section>
 
-  <section id="works">
+    <section class="gear-grid" id="gear">
+      <div class="gear-card liquid-glass">
+        <h2 class="gear-title">Software yang Digunakan</h2>
+        <div class="gear-pills">
+          <span class="gear-pill">Adobe Premiere Pro</span>
+          <span class="gear-pill">DaVinci Resolve</span>
+          <span class="gear-pill">Adobe After Effects</span>
+          <span class="gear-pill">Blender</span>
+          <span class="gear-pill">vMix</span>
+          <span class="gear-pill">OBS Studio</span>
+          <span class="gear-pill">CapCut</span>
+          <span class="gear-pill">Adobe Photoshop</span>
+          <span class="gear-pill">Adobe Lightroom</span>
+        </div>
+      </div>
+      <div class="gear-card liquid-glass">
+        <h2 class="gear-title">Kamera, Gimbal & Drone yang Pernah Dioperasikan</h2>
+        <div class="gear-pills">
+          <span class="gear-pill">Sony A7 II</span>
+          <span class="gear-pill">Sony A6400</span>
+          <span class="gear-pill">Sony A6000</span>
+          <span class="gear-pill">Sony NX100</span>
+          <span class="gear-pill">Sony HXR-MC2000</span>
+          <span class="gear-pill">Canon EOS 70D</span>
+          <span class="gear-pill">Canon EOS 750D</span>
+          <span class="gear-pill">Zhiyun Crane Plus</span>
+          <span class="gear-pill">DJI Mavic Air</span>
+          <span class="gear-pill">+ kamera lainnya</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="works">
     <div class="works-toolbar">
       <h2 class="section-heading">Selected Works</h2>
-      <div class="filter-pills" id="filter-container">
-        <button class="filter-btn active" data-filter="all">Semua (3)</button>
-        <button class="filter-btn" data-filter="Editor">Editor</button>
-        <button class="filter-btn" data-filter="Kameramen">Kameramen</button>
-      </div>
     </div>
     <div class="film-stack" id="film-container"></div>
   </section>
@@ -153,6 +185,13 @@ footer{text-align:center;padding:2rem 1rem 3rem;color:var(--muted);font-size:.84
 
 <script>
 const films = [
+  {
+    title: "Tak Harus Empat Mata", year: "2025", duration: "06:29",
+    roles: ["Editor", "Kameramen", "Drone"], roleLabel: "Editor, Kameramen & Pilot Drone",
+    description: "Shooting darat dan drone, lalu editing sendiri, termasuk animasi judul di intro pakai After Effects.",
+    tools: ["Premiere Pro", "After Effects", "DJI Mavic Air"],
+    driveLink: "https://drive.google.com/file/d/1WA2vsdfnXocANaGeOh-l76u6_kn0VSBX/view?usp=drivesdk"
+  },
   {
     title: "Petikan Dawai", year: "2024", duration: "12:45",
     roles: ["Editor", "Kameramen"], roleLabel: "Editor & Kameramen",
@@ -166,6 +205,13 @@ const films = [
     description: "Video highlight pernikahan berdurasi singkat dengan penataan ritme potongan gambar dan alur musik yang hangat serta sinematik.",
     tools: ["Premiere Pro"],
     driveLink: "https://drive.google.com/file/d/1OoYhE-hma7ejkF2YPhPPmayvW4wf50g7/view?usp=drivesdk"
+  },
+  {
+    title: "Video Kelulusan", year: "2024", duration: "01:56",
+    roles: ["Editor"], roleLabel: "Editor",
+    description: "",
+    tools: ["Premiere Pro"],
+    driveLink: "https://drive.google.com/file/d/1QqPSXLG1-W9msGCYAW9aFd2qn1SXJ9Rs/view?usp=drivesdk"
   },
   {
     title: "Korupsi Berawal Dari Nominal Kecil", year: "2023", duration: "02:30",
@@ -198,9 +244,9 @@ function attachSpecular(el) {
 }
 document.querySelectorAll(".liquid-glass").forEach(attachSpecular);
 
-function renderFilms(filter = "all") {
+function renderFilms() {
   container.innerHTML = "";
-  const list = filter === "all" ? films : films.filter(f => f.roles.includes(filter));
+  const list = films;
   const frag = document.createDocumentFragment();
 
   list.forEach(film => {
@@ -221,7 +267,7 @@ function renderFilms(filter = "all") {
           <span class="meta-text">• Durasi ${film.duration}</span>
         </div>
         <h3 class="film-title">${film.title}</h3>
-        <p class="film-synopsis">${film.description}</p>
+        ${film.description ? `<p class="film-synopsis">${film.description}</p>` : ""}
         <div class="card-bottom">
           <div class="chip-group">${film.tools.map(t => `<span class="glass-chip">${t}</span>`).join("")}</div>
           <a href="${film.driveLink}" target="_blank" rel="noopener" class="drive-link">Buka di Drive ↗</a>
@@ -244,14 +290,6 @@ function renderFilms(filter = "all") {
   });
   container.appendChild(frag);
 }
-
-document.getElementById("filter-container").addEventListener("click", e => {
-  const btn = e.target.closest(".filter-btn");
-  if (!btn) return;
-  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  renderFilms(btn.dataset.filter);
-});
 
 renderFilms();
 </script>
