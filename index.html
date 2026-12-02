@@ -1,659 +1,259 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arel — Film & Video Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-base: #050608;
-      --text-main: #f8fafc;
-      --text-muted: rgba(248, 250, 252, 0.68);
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Arel — Film & Video Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050608;--text:#f8fafc;--muted:rgba(248,250,252,.68)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;line-height:1.6;min-height:100vh;min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+/* Backdrop: hanya transform (GPU-friendly), tanpa animasi border-radius */
+.backdrop{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 50% 0%,#0d111a 0%,#050608 75%)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.42;will-change:transform;transform:translate3d(0,0,0);animation:drift 18s ease-in-out infinite alternate}
+.blob-1{width:440px;height:440px;background:radial-gradient(circle,#1e3a8a,transparent 70%);top:-8%;left:-10%}
+.blob-2{width:480px;height:480px;background:radial-gradient(circle,#334155,transparent 70%);top:30%;right:-12%;animation-delay:-5s}
+.blob-3{width:400px;height:400px;background:radial-gradient(circle,#0f766e,transparent 70%);bottom:-8%;left:15%;animation-delay:-9s}
+@keyframes drift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(-30px,25px,0) scale(1.06)}
+}
 
-    html {
-      scroll-behavior: smooth;
-    }
+.liquid-glass{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,.02) 45%,rgba(255,255,255,.01) 60%,rgba(255,255,255,.07) 100%);backdrop-filter:blur(16px) saturate(135%);-webkit-backdrop-filter:blur(16px) saturate(135%);border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 48px rgba(0,0,0,.6),inset 0 1.5px 1.5px rgba(255,255,255,.45),inset 0 -2px 4px rgba(255,255,255,.1),inset 0 0 14px rgba(255,255,255,.06);overflow:hidden;transition:transform .45s cubic-bezier(.34,1.56,.64,1),border-color .35s ease}
+.liquid-glass:hover{border-color:rgba(255,255,255,.28)}
 
-    body {
-      background-color: var(--bg-base);
-      color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.6;
-      min-height: 100vh;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
+/* Kilau kursor: hanya di perangkat dengan mouse */
+.liquid-glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--mx,25%) var(--my,15%),rgba(255,255,255,.16),rgba(255,255,255,.03) 40%,transparent 70%);opacity:.85}
 
-    /* Obsidian & Moonlight Silver Ambient Backdrop */
-    .liquid-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 0%, #0d111a 0%, #050608 75%);
-    }
+.navbar-wrap{position:sticky;top:1rem;z-index:50;display:flex;justify-content:center;padding:0 1rem}
+.navbar{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:960px;padding:.65rem 1.35rem;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.03));backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.2);box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 1.5px 1px rgba(255,255,255,.4),inset 0 -1.5px 2px rgba(255,255,255,.08)}
+.nav-brand{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:-.02em;color:#fff;text-decoration:none}
+.nav-links{display:flex;gap:1.25rem}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:#fff}
 
-    .blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.42;
-      animation: morphLiquid 16s ease-in-out infinite alternate;
-    }
+.container{max-width:960px;margin:0 auto;padding:2.25rem 1.25rem 5rem}
+.hero-panel{border-radius:32px;padding:3rem 2.5rem;margin-bottom:2.5rem}
+.status-pill{display:inline-flex;align-items:center;gap:.5rem;padding:.38rem .95rem;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);font-size:.8rem;font-weight:600;color:#e2e8f0;margin-bottom:1.25rem;box-shadow:inset 0 1px 1px rgba(255,255,255,.35)}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399}
+h1{font-family:'Syne',sans-serif;font-size:clamp(2.1rem,5vw,3.2rem);font-weight:700;line-height:1.12;letter-spacing:-.03em;margin-bottom:1rem;text-shadow:0 4px 20px rgba(0,0,0,.45)}
+.hero-desc{max-width:620px;color:var(--muted);font-size:1.02rem;margin-bottom:1.85rem}
+.cta-group{display:flex;flex-wrap:wrap;gap:.75rem}
 
-    .blob-1 {
-      width: 440px;
-      height: 440px;
-      background: radial-gradient(circle, #1e3a8a, transparent 70%);
-      top: -8%;
-      left: -10%;
-    }
+.liquid-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.74rem 1.4rem;border-radius:999px;font-size:.9rem;font-weight:600;text-decoration:none;transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .25s ease;cursor:pointer}
+.liquid-btn:active{transform:scale(.95)}
+.liquid-btn-primary{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(226,232,240,.88));color:#06080f;border:1px solid #fff;box-shadow:0 10px 25px rgba(255,255,255,.16),inset 0 2px 2px #fff}
+.liquid-btn-primary:hover{transform:translateY(-3px) scale(1.02)}
+.liquid-btn-glass{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03));color:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 1.5px 1px rgba(255,255,255,.38),inset 0 -1px 2px rgba(255,255,255,.08)}
+.liquid-btn-glass:hover{transform:translateY(-3px) scale(1.02);background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07))}
 
-    .blob-2 {
-      width: 480px;
-      height: 480px;
-      background: radial-gradient(circle, #334155, transparent 70%);
-      top: 30%;
-      right: -12%;
-      animation-delay: -5s;
-    }
+.works-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.75rem}
+.section-heading{font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:700}
+.filter-pills{display:flex;flex-wrap:wrap;gap:.4rem;padding:.35rem;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 1px rgba(255,255,255,.25)}
+.filter-btn{background:transparent;border:none;color:var(--muted);font-family:inherit;font-size:.82rem;font-weight:600;padding:.42rem .95rem;border-radius:999px;cursor:pointer;transition:background .3s ease,color .3s ease}
+.filter-btn:hover{color:#fff}
+.filter-btn.active{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08));color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.3),inset 0 1.5px 1px rgba(255,255,255,.45)}
 
-    .blob-3 {
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, #0f766e, transparent 70%);
-      bottom: -8%;
-      left: 15%;
-      animation-delay: -9s;
-    }
+.film-stack{display:flex;flex-direction:column;gap:2.15rem}
+.film-card{border-radius:30px;padding:1.2rem;content-visibility:auto;contain-intrinsic-size:auto 520px}
+.film-card:hover{transform:translateY(-4px)}
 
-    @keyframes morphLiquid {
-      0% { transform: translate(0, 0) scale(1) rotate(0deg); border-radius: 48% 52% 60% 40% / 55% 42% 58% 45%; }
-      50% { transform: translate(40px, -35px) scale(1.08) rotate(25deg); border-radius: 60% 40% 45% 55% / 42% 58% 45% 55%; }
-      100% { transform: translate(-30px, 25px) scale(0.95) rotate(-15deg); border-radius: 45% 55% 52% 48% / 50% 45% 55% 50%; }
-    }
+/* Video: thumbnail + tombol play, iframe baru dibuat saat diklik */
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#0d111a,#1b2433);border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 32px rgba(0,0,0,.65);z-index:2}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.thumb{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:center/cover no-repeat;display:flex;align-items:center;justify-content:center}
+.thumb::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.45))}
+.play{position:relative;width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.5),0 8px 24px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.play::after{content:"";margin-left:5px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}
+.thumb:hover .play{transform:scale(1.08)}
 
-    /* Liquid Glass Material (Obsidian & Silver Specular Rim) */
-    .liquid-glass {
-      position: relative;
-      background: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.1) 0%,
-        rgba(255, 255, 255, 0.02) 45%,
-        rgba(255, 255, 255, 0.01) 60%,
-        rgba(255, 255, 255, 0.07) 100%
-      );
-      backdrop-filter: blur(16px) saturate(135%) contrast(106%);
-      -webkit-backdrop-filter: blur(16px) saturate(135%) contrast(106%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow:
-        0 24px 48px rgba(0, 0, 0, 0.6),
-        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.45),
-        inset 0 -2px 4px rgba(255, 255, 255, 0.1),
-        inset 0 0 14px rgba(255, 255, 255, 0.06);
-      overflow: hidden;
-      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.35s ease;
-    }
+.card-body{position:relative;z-index:2;padding:1.35rem .5rem .4rem}
+.meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin-bottom:.65rem;font-size:.82rem}
+.glass-badge{padding:.26rem .8rem;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.32);color:#f1f5f9;font-weight:600;box-shadow:inset 0 1px 1px rgba(255,255,255,.35)}
+.meta-text{color:var(--muted)}
+.film-title{font-family:'Syne',sans-serif;font-size:1.45rem;font-weight:700;margin-bottom:.5rem;letter-spacing:-.01em}
+.film-synopsis{color:var(--muted);font-size:.95rem;margin-bottom:1.25rem;max-width:760px}
+.card-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.85rem;padding-top:.95rem;border-top:1px solid rgba(255,255,255,.12)}
+.chip-group{display:flex;flex-wrap:wrap;gap:.45rem}
+.glass-chip{font-size:.78rem;color:#e2e8f0;padding:.25rem .72rem;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.drive-link{font-size:.85rem;font-weight:600;color:#fff;text-decoration:none;padding:.38rem .9rem;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 1px rgba(255,255,255,.3);transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s}
+.drive-link:hover{background:rgba(255,255,255,.18);transform:scale(1.03)}
+footer{text-align:center;padding:2rem 1rem 3rem;color:var(--muted);font-size:.84rem}
 
-    .liquid-glass:hover {
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-
-    /* Kilau Cahaya Dinamis (mengikuti kursor / sentuhan) */
-    .liquid-glass::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      background: radial-gradient(
-        380px circle at var(--mx, 25%) var(--my, 15%),
-        rgba(255, 255, 255, 0.16),
-        rgba(255, 255, 255, 0.03) 40%,
-        transparent 70%
-      );
-      opacity: 0.85;
-      transition: opacity 0.3s ease;
-    }
-
-    /* Floating Liquid Pill Navbar */
-    .navbar-wrap {
-      position: sticky;
-      top: 1rem;
-      z-index: 50;
-      display: flex;
-      justify-content: center;
-      padding: 0 1rem;
-    }
-
-    .navbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      max-width: 960px;
-      padding: 0.65rem 1.35rem;
-      border-radius: 999px;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.11) 0%,
-        rgba(255, 255, 255, 0.03) 100%
-      );
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow:
-        0 14px 34px rgba(0, 0, 0, 0.5),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.4),
-        inset 0 -1.5px 2px rgba(255, 255, 255, 0.08);
-    }
-
-    .nav-brand {
-      font-family: 'Syne', sans-serif;
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: -0.02em;
-      color: #fff;
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: #fff;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 2.25rem 1.25rem 5rem;
-    }
-
-    /* Hero Liquid Panel */
-    .hero-panel {
-      border-radius: 32px;
-      padding: 3rem 2.5rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.38rem 0.95rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #e2e8f0;
-      margin-bottom: 1.25rem;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 10px #34d399;
-    }
-
-    h1 {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(2.1rem, 5vw, 3.2rem);
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      margin-bottom: 1rem;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
-    }
-
-    .hero-desc {
-      max-width: 620px;
-      color: var(--text-muted);
-      font-size: 1.02rem;
-      margin-bottom: 1.85rem;
-    }
-
-    .cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    /* Liquid Drop Buttons */
-    .liquid-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.74rem 1.4rem;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease;
-      cursor: pointer;
-    }
-
-    .liquid-btn:active {
-      transform: scale(0.95);
-    }
-
-    .liquid-btn-primary {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(226, 232, 240, 0.88));
-      color: #06080f;
-      border: 1px solid #ffffff;
-      box-shadow:
-        0 10px 25px rgba(255, 255, 255, 0.16),
-        inset 0 2px 2px #ffffff;
-    }
-
-    .liquid-btn-primary:hover {
-      transform: translateY(-3px) scale(1.02);
-    }
-
-    .liquid-btn-glass {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(12px) saturate(140%);
-      box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.35),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.38),
-        inset 0 -1px 2px rgba(255, 255, 255, 0.08);
-    }
-
-    .liquid-btn-glass:hover {
-      transform: translateY(-3px) scale(1.02);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.07));
-    }
-
-    /* Filter Bar */
-    .works-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .section-heading {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-    }
-
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      padding: 0.35rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(16px) saturate(140%);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25);
-    }
-
-    .filter-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.42rem 0.95rem;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .filter-btn:hover {
-      color: #fff;
-    }
-
-    .filter-btn.active {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
-      color: #fff;
-      box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.3),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
-    }
-
-    /* Film Liquid Cards */
-    .film-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 2.15rem;
-    }
-
-    .film-card {
-      border-radius: 30px;
-      padding: 1.2rem;
-    }
-
-    .film-card:hover {
-      transform: translateY(-4px) scale(1.005);
-    }
-
-    .video-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 20px;
-      overflow: hidden;
-      background: #000;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
-      z-index: 2;
-    }
-
-    .video-frame iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .card-body {
-      position: relative;
-      z-index: 2;
-      padding: 1.35rem 0.5rem 0.4rem;
-    }
-
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.55rem;
-      margin-bottom: 0.65rem;
-      font-size: 0.82rem;
-    }
-
-    .glass-badge {
-      padding: 0.26rem 0.8rem;
-      border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      color: #f1f5f9;
-      font-weight: 600;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
-    }
-
-    .meta-text {
-      color: var(--text-muted);
-    }
-
-    .film-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      letter-spacing: -0.01em;
-    }
-
-    .film-synopsis {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 1.25rem;
-      max-width: 760px;
-    }
-
-    .card-bottom {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.85rem;
-      padding-top: 0.95rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .chip-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .glass-chip {
-      font-size: 0.78rem;
-      color: #e2e8f0;
-      padding: 0.25rem 0.72rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    }
-
-    .drive-link {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #fff;
-      text-decoration: none;
-      padding: 0.38rem 0.9rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3);
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
-    }
-
-    .drive-link:hover {
-      background: rgba(255, 255, 255, 0.18);
-      transform: scale(1.03);
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem 1rem 3rem;
-      color: var(--text-muted);
-      font-size: 0.84rem;
-    }
-
-    @media (max-width: 640px) {
-      .hero-panel {
-        padding: 2rem 1.4rem;
-        border-radius: 24px;
-      }
-      .film-card {
-        padding: 0.9rem;
-        border-radius: 22px;
-      }
-      .video-frame {
-        border-radius: 15px;
-      }
-    }
-  </style>
+/* ===== Optimasi mobile ===== */
+@media (max-width:640px){
+  .hero-panel{padding:2rem 1.4rem;border-radius:24px}
+  .film-card{padding:.9rem;border-radius:22px}
+  .video-frame{border-radius:15px}
+  .blob{filter:blur(40px);animation:none}
+  .liquid-glass,.navbar{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .liquid-glass{box-shadow:0 12px 24px rgba(0,0,0,.5),inset 0 1.5px 1.5px rgba(255,255,255,.4)}
+}
+@media (hover:none){
+  .liquid-glass::after{display:none}
+  .film-card:hover{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .blob{animation:none}
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
 </head>
 <body>
 
-  <!-- Latar Cahaya Obsidian & Silver Bergerak -->
-  <div class="liquid-backdrop">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-  </div>
+<div class="backdrop">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
 
-  <!-- Floating Liquid Glass Navbar -->
-  <div class="navbar-wrap">
-    <nav class="navbar">
-      <a href="#" class="nav-brand">Farel Albeel</a>
-      <div class="nav-links">
-        <a href="#works">Karya</a>
-        <a href="#contact">Kontak</a>
-      </div>
-    </nav>
-  </div>
+<div class="navbar-wrap">
+  <nav class="navbar">
+    <a href="#" class="nav-brand">Arel.film</a>
+    <div class="nav-links">
+      <a href="#works">Karya</a>
+      <a href="#contact">Kontak</a>
+    </div>
+  </nav>
+</div>
 
-  <div class="container">
-    <!-- Hero Liquid Glass Card -->
-    <section class="hero-panel liquid-glass">
-      <div class="status-pill">
-        <span class="status-dot"></span>
-        <span>Open to work</span>
-      </div>
-      <h1>Arel — Film & Video Portfolio</h1>
-      <p class="hero-desc">
-        Video Editor dan Kameramen yang berfokus pada produksi film pendek, dokumentasi acara, serta penceritaan visual. Berpengalaman mengelola alur produksi mulai dari pengambilan gambar hingga penyuntingan akhir menggunakan Premiere Pro dan After Effects.
-      </p>
-      <div class="cta-group" id="contact">
-        <a href="https://wa.me/6285727148827" target="_blank" class="liquid-btn liquid-btn-primary">Hubungi via WhatsApp</a>
-        <!-- Ganti USERNAME_IG_KAMU dengan username Instagram U -->
-        <a href="https://instagram.com/dinobertt" target="_blank" rel="noopener" class="liquid-btn liquid-btn-glass">Instagram</a>
-        <a href="mailto:farelalbel93@gmail.com" class="liquid-btn liquid-btn-glass">Kirim Email</a>
-      </div>
-    </section>
+<div class="container">
+  <section class="hero-panel liquid-glass">
+    <div class="status-pill"><span class="status-dot"></span><span>Open to work</span></div>
+    <h1>Arel — Film & Video Portfolio</h1>
+    <p class="hero-desc">Video Editor dan Kameramen yang berfokus pada produksi film pendek, dokumentasi acara, serta penceritaan visual. Berpengalaman mengelola alur produksi mulai dari pengambilan gambar hingga penyuntingan akhir menggunakan Premiere Pro dan After Effects.</p>
+    <div class="cta-group" id="contact">
+      <a href="https://wa.me/6285727148827" target="_blank" rel="noopener" class="liquid-btn liquid-btn-primary">Hubungi via WhatsApp</a>
+      <!-- Ganti USERNAME_IG_KAMU dengan username Instagram -->
+      <a href="https://instagram.com/dinobertt" target="_blank" rel="noopener" class="liquid-btn liquid-btn-glass">Instagram</a>
+      <a href="mailto:farelalbel93@gmail.com" class="liquid-btn liquid-btn-glass">Kirim Email</a>
+    </div>
+  </section>
 
-    <!-- Toolbar & Filter UX -->
-    <section id="works">
-      <div class="works-toolbar">
-        <h2 class="section-heading">Selected Works</h2>
-        <div class="filter-pills" id="filter-container">
-          <button class="filter-btn active" data-filter="all">Semua (3)</button>
-          <button class="filter-btn" data-filter="Editor">Editor</button>
-          <button class="filter-btn" data-filter="Kameramen">Kameramen</button>
+  <section id="works">
+    <div class="works-toolbar">
+      <h2 class="section-heading">Selected Works</h2>
+      <div class="filter-pills" id="filter-container">
+        <button class="filter-btn active" data-filter="all">Semua (3)</button>
+        <button class="filter-btn" data-filter="Editor">Editor</button>
+        <button class="filter-btn" data-filter="Kameramen">Kameramen</button>
+      </div>
+    </div>
+    <div class="film-stack" id="film-container"></div>
+  </section>
+</div>
+
+<footer>&copy; <span id="year"></span> Arel — Portfolio Karya Film.</footer>
+
+<script>
+const films = [
+  {
+    title: "Petikan Dawai", year: "2024", duration: "12:45",
+    roles: ["Editor", "Kameramen"], roleLabel: "Editor & Kameramen",
+    description: "Film pendek naratif yang menonjolkan permainan emosi dan dinamika visual, dikerjakan mulai dari pengambilan gambar hingga proses penyuntingan akhir.",
+    tools: ["Premiere Pro"],
+    driveLink: "https://drive.google.com/file/d/1-gLvNhSOk_N6PHJHXvRgaWaf1swVVgV3/view?usp=drivesdk"
+  },
+  {
+    title: "Porto Wedding Rahma & Yoga", year: "2024", duration: "01:32",
+    roles: ["Editor"], roleLabel: "Editor",
+    description: "Video highlight pernikahan berdurasi singkat dengan penataan ritme potongan gambar dan alur musik yang hangat serta sinematik.",
+    tools: ["Premiere Pro"],
+    driveLink: "https://drive.google.com/file/d/1OoYhE-hma7ejkF2YPhPPmayvW4wf50g7/view?usp=drivesdk"
+  },
+  {
+    title: "Korupsi Berawal Dari Nominal Kecil", year: "2023", duration: "02:30",
+    roles: ["Kameramen", "Editor"], roleLabel: "Kameramen & Editor",
+    description: "Film pendek bertema edukasi sosial yang dikemas dengan visual tegas serta sentuhan efek grafis pendukung pesan cerita.",
+    tools: ["Premiere Pro", "After Effects"],
+    driveLink: "https://drive.google.com/file/d/1QhhLceW359QwAW40heNZCnZWcrGcIceZ/view?usp=drivesdk"
+  }
+];
+
+const container = document.getElementById("film-container");
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const driveId = url => (url.match(/\/d\/([a-zA-Z0-9_-]+)/) || [])[1];
+
+/* Kilau kursor — hanya untuk perangkat dengan mouse, dibatasi lewat rAF */
+const hasHover = window.matchMedia("(hover:hover)").matches;
+function attachSpecular(el) {
+  if (!hasHover) return;
+  let raf = 0;
+  el.addEventListener("mousemove", e => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+      el.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+      raf = 0;
+    });
+  });
+}
+document.querySelectorAll(".liquid-glass").forEach(attachSpecular);
+
+function renderFilms(filter = "all") {
+  container.innerHTML = "";
+  const list = filter === "all" ? films : films.filter(f => f.roles.includes(filter));
+  const frag = document.createDocumentFragment();
+
+  list.forEach(film => {
+    const id = driveId(film.driveLink);
+    const card = document.createElement("article");
+    card.className = "film-card liquid-glass";
+    card.innerHTML = `
+      <div class="video-frame">
+        <button class="thumb" type="button" aria-label="Putar ${film.title}"
+          style="background-image:url('https://drive.google.com/thumbnail?id=${id}&sz=w800')">
+          <span class="play"></span>
+        </button>
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="glass-badge">${film.roleLabel}</span>
+          <span class="meta-text">• ${film.year}</span>
+          <span class="meta-text">• Durasi ${film.duration}</span>
         </div>
-      </div>
+        <h3 class="film-title">${film.title}</h3>
+        <p class="film-synopsis">${film.description}</p>
+        <div class="card-bottom">
+          <div class="chip-group">${film.tools.map(t => `<span class="glass-chip">${t}</span>`).join("")}</div>
+          <a href="${film.driveLink}" target="_blank" rel="noopener" class="drive-link">Buka di Drive ↗</a>
+        </div>
+      </div>`;
 
-      <div class="film-stack" id="film-container"></div>
-    </section>
-  </div>
-
-  <footer>
-    &copy; <span id="year"></span> Arel — Portfolio Karya Film.
-  </footer>
-
-  <!-- ================= DATA 3 FILM AREL ================= -->
-  <script>
-    const films = [
-      {
-        title: "Petikan Dawai",
-        year: "2024",
-        duration: "12:45",
-        roles: ["Editor", "Kameramen"],
-        roleLabel: "Editor & Kameramen",
-        description: "Film pendek naratif yang menonjolkan permainan emosi dan dinamika visual, dikerjakan mulai dari pengambilan gambar hingga proses penyuntingan akhir.",
-        tools: ["Premiere Pro"],
-        driveLink: "https://drive.google.com/file/d/1-gLvNhSOk_N6PHJHXvRgaWaf1swVVgV3/view?usp=drivesdk"
-      },
-      {
-        title: "Porto Wedding Rahma & Yoga",
-        year: "2024",
-        duration: "01:32",
-        roles: ["Editor"],
-        roleLabel: "Editor",
-        description: "Video highlight pernikahan berdurasi singkat dengan penataan ritme potongan gambar dan alur musik yang hangat serta sinematik.",
-        tools: ["Premiere Pro"],
-        driveLink: "https://drive.google.com/file/d/1OoYhE-hma7ejkF2YPhPPmayvW4wf50g7/view?usp=drivesdk"
-      },
-      {
-        title: "Korupsi Berawal Dari Nominal Kecil",
-        year: "2023",
-        duration: "02:30",
-        roles: ["Kameramen", "Editor"],
-        roleLabel: "Kameraman & Editor",
-        description: "Film pendek bertema edukasi sosial yang dikemas dengan visual tegas serta sentuhan efek grafis pendukung pesan cerita.",
-        tools: ["Premiere Pro", "After Effects"],
-        driveLink: "https://drive.google.com/file/d/1QhhLceW359QwAW40heNZCnZWcrGcIceZ/view?usp=drivesdk"
-      }
-    ];
-
-    function toDriveEmbed(url) {
-      const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
-      return match && match[1]
-        ? `https://drive.google.com/file/d/${match[1]}/preview`
-        : url;
-    }
-
-    const container = document.getElementById("film-container");
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    function attachSpecularEffect(el) {
-      const updateLight = (clientX, clientY) => {
-        const rect = el.getBoundingClientRect();
-        const x = ((clientX - rect.left) / rect.width) * 100;
-        const y = ((clientY - rect.top) / rect.height) * 100;
-        el.style.setProperty("--mx", `${x}%`);
-        el.style.setProperty("--my", `${y}%`);
-      };
-      el.addEventListener("mousemove", (e) => updateLight(e.clientX, e.clientY));
-      el.addEventListener("touchmove", (e) => {
-        if (e.touches[0]) updateLight(e.touches[0].clientX, e.touches[0].clientY);
-      }, { passive: true });
-    }
-
-    document.querySelectorAll(".liquid-glass").forEach(attachSpecularEffect);
-
-    function renderFilms(filter = "all") {
-      container.innerHTML = "";
-      const filtered = filter === "all"
-        ? films
-        : films.filter(f => f.roles.some(r => r.toLowerCase() === filter.toLowerCase()));
-
-      filtered.forEach((film) => {
-        const embedUrl = toDriveEmbed(film.driveLink);
-        const toolsHtml = film.tools.map(t => `<span class="glass-chip">${t}</span>`).join("");
-
-        const card = document.createElement("article");
-        card.className = "film-card liquid-glass";
-        card.innerHTML = `
-          <div class="video-frame">
-            <iframe src="${embedUrl}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <div class="card-body">
-            <div class="meta-row">
-              <span class="glass-badge">${film.roleLabel}</span>
-              <span class="meta-text">• ${film.year}</span>
-              <span class="meta-text">• Durasi ${film.duration}</span>
-            </div>
-            <h3 class="film-title">${film.title}</h3>
-            <p class="film-synopsis">${film.description}</p>
-            <div class="card-bottom">
-              <div class="chip-group">${toolsHtml}</div>
-              <a href="${film.driveLink}" target="_blank" rel="noopener" class="drive-link">Buka di Drive ↗</a>
-            </div>
-          </div>
-        `;
-        attachSpecularEffect(card);
-        container.appendChild(card);
-      });
-    }
-
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderFilms(btn.dataset.filter);
-      });
+    // iframe baru dibuat saat thumbnail diklik
+    card.querySelector(".thumb").addEventListener("click", e => {
+      const frame = e.currentTarget.parentElement;
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://drive.google.com/file/d/${id}/preview`;
+      iframe.allow = "autoplay; fullscreen";
+      iframe.allowFullscreen = true;
+      frame.innerHTML = "";
+      frame.appendChild(iframe);
     });
 
-    renderFilms();
-  </script>
+    attachSpecular(card);
+    frag.appendChild(card);
+  });
+  container.appendChild(frag);
+}
+
+document.getElementById("filter-container").addEventListener("click", e => {
+  const btn = e.target.closest(".filter-btn");
+  if (!btn) return;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderFilms(btn.dataset.filter);
+});
+
+renderFilms();
+</script>
 </body>
 </html>
